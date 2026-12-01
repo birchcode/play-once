@@ -1,0 +1,82 @@
+:root {
+  color-scheme: dark;
+  background: #111811;
+  color: #f3f5e8;
+  font: 14px/1.4 system-ui, sans-serif;
+}
+
+body {
+  box-sizing: border-box;
+  width: 252px;
+  margin: 0;
+  padding: 16px;
+}
+
+h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-size: 17px;
+}
+
+label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #495642;
+  border-radius: 10px;
+  background: #222c20;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+input {
+  appearance: none;
+  display: grid;
+  align-items: center;
+  flex: 0 0 40px;
+  height: 24px;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid #929c8c;
+  border-radius: 20px;
+  background: #394437;
+  color: #f3f5e8;
+  cursor: inherit;
+}
+
+input::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+input:checked {
+  border-color: #dafe53;
+  background: #dafe53;
+  color: #152000;
+}
+
+input:checked::before {
+  justify-self: end;
+}
+
+input:focus-visible {
+  outline: 2px solid #f3f5e8;
+  outline-offset: 3px;
+}
+
+input:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+p {
+  margin: 10px 0 0;
+  color: #f8bcac;
+}

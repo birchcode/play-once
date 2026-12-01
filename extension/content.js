@@ -1,7 +1,9 @@
 (() => {
   const replayWindowMs = 750;
-  const finishedVideos = new WeakMap();
-  const observedRoots = new WeakSet();
+  let enabled = false;
+  let finishedVideos = new WeakMap();
+  let observedRoots = new WeakSet();
+  const suppressedLoops = new WeakSet();
   const playbackKeys = new Set([" ", "Enter", "k", "K", "MediaPlay", "MediaPlayPause"]);
   const nativePlay = HTMLMediaElement.prototype.play;
 
@@ -10,7 +12,7 @@
   HTMLMediaElement.prototype.play = {
     play() {
       const replayAllowedUntil = finishedVideos.get(this);
-      if (this instanceof HTMLVideoElement &&
+      if (enabled && this instanceof HTMLVideoElement &&
           this.paused && this.readyState !== HTMLMediaElement.HAVE_NOTHING &&
           replayAllowedUntil !== undefined && performance.now() > replayAllowedUntil) {
         return Promise.reject(new DOMException("Automatic video replay was blocked.", "AbortError"));
@@ -20,12 +22,15 @@
   }.play;
 
   function disableLoop(video) {
-    if (video.loop) video.loop = false;
+    if (video.loop) {
+      suppressedLoops.add(video);
+      video.loop = false;
+    }
   }
 
   function onMediaEvent(event) {
     const video = event.target;
-    if (!event.isTrusted || !(video instanceof HTMLVideoElement)) return;
+    if (!enabled || !event.isTrusted || !(video instanceof HTMLVideoElement)) return;
 
     disableLoop(video);
 
@@ -57,7 +62,7 @@
   }
 
   function onPlayerInput(event) {
-    if (!event.isTrusted) return;
+    if (!enabled || !event.isTrusted) return;
     if (event.type === "keydown" ? !playbackKeys.has(event.key) : event.button !== 0) return;
 
     const video = videoForInput(event);
@@ -67,8 +72,14 @@
   }
 
   function inspectElement(element) {
-    if (element instanceof HTMLVideoElement) disableLoop(element);
-    if (element.shadowRoot) observeRoot(element.shadowRoot);
+    if (element instanceof HTMLVideoElement) {
+      if (enabled) disableLoop(element);
+      else if (suppressedLoops.delete(element)) element.loop = true;
+    }
+    if (element.shadowRoot) {
+      if (enabled) observeRoot(element.shadowRoot);
+      else inspectSubtree(element.shadowRoot);
+    }
   }
 
   function inspectSubtree(root) {
@@ -107,5 +118,16 @@
     inspectSubtree(root);
   }
 
-  observeRoot(document);
+  window.addEventListener("play-once-setting", ({ detail }) => {
+    if (typeof detail !== "boolean" || enabled === detail) return;
+    enabled = detail;
+    if (enabled) {
+      observeRoot(document);
+    } else {
+      observer.disconnect();
+      observedRoots = new WeakSet();
+      finishedVideos = new WeakMap();
+      inspectSubtree(document);
+    }
+  });
 })();
