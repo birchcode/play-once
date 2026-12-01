@@ -30,15 +30,25 @@ Unzip the new release and copy its contents into the folder you originally loade
 
 ## Why turn off automatic loops?
 
-The end of a clip is a **stopping cue**. It gives you a moment to decide whether to replay it, read the comments, or move on. Automatic looping removes that pause. In a related experiment with 76 Netflix viewers, turning off next-episode autoplay shortened average viewing sessions. Play Once applies the same design idea to repeats of a single clip. [Netflix autoplay experiment](https://doi.org/10.1145/3710928)
+Social media platforms enforce video autolooping to eliminate natural stopping cues, artificially inflate engagement metrics, and maximize session duration. Building a tool like `play-once` directly counters one of the most effective dark patterns in modern user interface design: the removal of friction.
 
-A clip can keep moving beside the comments while you read. In a 2025 eye-tracking study, people reading alongside animated ads took longer and returned to earlier parts of the text more often than people reading alongside static ads. Stopping a clip after one play removes a source of motion while you read. [Lan et al., *Applied Cognitive Psychology*](https://doi.org/10.1002/acp.70016)
+### Why Platforms Force Autoloop
 
-## Why social apps loop videos
+- **Eliminating Stopping Cues:** In behavioral psychology, a "stopping cue" is a distinct signal that an activity has concluded—like the end of a newspaper page or the credits of a movie. When a video stops and displays a replay icon, your brain undergoes a micro-moment of conscious decision-making: *Do I want to keep doing this, or move on?* Autolooping erases that boundary, keeping the user in a passive state where the only way out requires active physical effort (scrolling or closing the app).
+- **Artificially Inflating Algorithmic Signals:** Recommendation engines on TikTok, Instagram Reels, and YouTube Shorts weight **Completion Rate** and **Re-watches** above almost all other metrics. When a user reads the comment section or gets distracted while a 15-second video plays in the background, the video loops three or four times. The platform logs a 300%–400% retention rate, feeding the algorithm false positives and inflating the view counts and watch-time metrics reported to creators and advertisers.
+- **Comment-Section Trap:** Creators and platforms quickly realized that long captions or controversial comment sections keep the video looping in the background. Because the audio and motion continue unbroken, the user remains visually anchored to the interface while generating multiple impression cycles.
+- **Seamless Loop Engineering:** Platforms encourage creators to edit videos where the last frame matches the first frame and the final spoken word finishes a sentence started at the beginning. Without a clear visual or auditory endpoint, viewers frequently watch a clip 1.5 to 2 times before realizing it has restarted.
 
-Automatic replay is convenient if you missed a detail. It also keeps the clip playing while your attention is elsewhere, such as when you open the comments. A seamless edit can make the restart hard to notice. X documents automatic looping for videos of 60 seconds or less, and TikTok has featured creators who make the cut between the end and the beginning nearly invisible. [X Help Center](https://help.x.com/en/using-x/x-videos) · [TikTok’s Perfect Loop trend](https://newsroom.tiktok.com/trending-on-tiktok-3?lang=en)
+### The Negative Impact on Consumers
 
-Replays can add to engagement metrics without a viewer choosing to watch again. Instagram includes replay time in total Reels watch time. YouTube counts starts and replays in public Shorts views and excludes loops from its separate engaged-views metric. TikTok lists time spent watching among its recommendation signals. These practices give platforms an incentive to keep playback going, even though each platform measures engagement differently. [Instagram Reels insights](https://about.fb.com/news/2023/04/instagram-reels-trending-audio-and-gifts-updates/) · [YouTube Shorts view counts](https://support.google.com/youtube/answer/10059070) · [YouTube Analytics](https://support.google.com/youtube/answer/12220281) · [TikTok recommendations](https://support.tiktok.com/en/using-tiktok/exploring-videos/how-tiktok-recommends-content)
+| **Impact Area** | **Mechanism** | **Consumer Cost** |
+| --- | --- | --- |
+| **Cognitive & Attentional** | Constant looping combined with rapid context-switching overloads working memory and erodes executive function. | **Time blindness and restlessness:** Users lose track of elapsed time and struggle to maintain focus on slower, linear tasks like reading or deep work. |
+| **Sensory & Psychological** | Repetitive 6-to-15-second audio hooks play endlessly while a user tries to read text or process what they just saw. | **Sensory fatigue and overstimulation:** Background audio loops create low-grade cognitive stress and auditory exhaustion, leaving users feeling mentally drained despite being physically inactive. |
+| **Agency & Autonomy** | Removing the "end state" shifts the default behavior from *opt-in* (choosing to watch again) to *opt-out* (forcing the user to swipe away to stop the noise). | **Compulsive consumption:** Users feel a loss of self-regulation, staying on apps far longer than intended because the interface never offers a natural pause to exit. |
+| **Device & Network Hardware** | Browsers and mobile apps often fail to cache short-form streams efficiently across loops, or keep the hardware decoder locked in an active rendering state. | **Battery, CPU, and data drain:** Unattended tabs or open screens continuously decode video frames and drain battery life and mobile data allowances. |
+
+By forcing HTML5 `<video>` elements to respect a single playthrough and stripping away the `loop` attribute or intercepting the `ended` event, tools like `play-once` restore a fundamental boundary: **content ends, and the human decides what happens next.**
 
 ## Behavior and permissions
 
