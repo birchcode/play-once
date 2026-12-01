@@ -30,13 +30,15 @@ Unzip the new release and copy its contents into the folder you originally loade
 
 ## Why turn off automatic loops?
 
-A clip that keeps moving next to a caption or thread can compete for your attention while you read. In a 2025 eye-tracking study, people reading alongside animated ads took longer and returned to earlier parts of the text more often than when reading alongside static ads. Applied to a feed, stopping a clip after one play removes a source of motion while you decide what to read or watch next. [Lan et al., *Applied Cognitive Psychology*](https://doi.org/10.1002/acp.70016)
+The end of a clip is a **stopping cue**. It gives you a moment to decide whether to replay it, read the comments, or move on. Automatic looping removes that pause. In a related experiment with 76 Netflix viewers, turning off next-episode autoplay shortened average viewing sessions. Play Once applies the same design idea to repeats of a single clip. [Netflix autoplay experiment](https://doi.org/10.1145/3710928)
+
+A clip can keep moving beside the comments while you read. In a 2025 eye-tracking study, people reading alongside animated ads took longer and returned to earlier parts of the text more often than people reading alongside static ads. Stopping a clip after one play removes a source of motion while you read. [Lan et al., *Applied Cognitive Psychology*](https://doi.org/10.1002/acp.70016)
 
 ## Why social apps loop videos
 
-Looping makes it easy to catch a detail you missed without pressing replay. X says it automatically loops videos that are 60 seconds or shorter. [X Help Center](https://help.x.com/en/using-x/x-videos)
+Automatic replay is convenient if you missed a detail. It also keeps the clip playing while your attention is elsewhere, such as when you open the comments. A seamless edit can make the restart hard to notice. X documents automatic looping for videos of 60 seconds or less, and TikTok has featured creators who make the cut between the end and the beginning nearly invisible. [X Help Center](https://help.x.com/en/using-x/x-videos) · [TikTok’s Perfect Loop trend](https://newsroom.tiktok.com/trending-on-tiktok-3?lang=en)
 
-Replays also contribute to metrics platforms track. Instagram includes replay time in total Reels watch time, YouTube counts Shorts starts and replays in its public view metric, and TikTok uses time spent watching as a recommendation signal. A loop can keep adding playback without another tap, which gives platforms a reason to default to it. [Instagram Reels insights](https://about.fb.com/news/2023/04/instagram-reels-trending-audio-and-gifts-updates/) · [YouTube Shorts view counts](https://support.google.com/youtube/answer/10059070) · [TikTok recommendations](https://support.tiktok.com/en/using-tiktok/exploring-videos/how-tiktok-recommends-content)
+Replays can add to engagement metrics without a viewer choosing to watch again. Instagram includes replay time in total Reels watch time. YouTube counts starts and replays in public Shorts views and excludes loops from its separate engaged-views metric. TikTok lists time spent watching among its recommendation signals. These practices give platforms an incentive to keep playback going, even though each platform measures engagement differently. [Instagram Reels insights](https://about.fb.com/news/2023/04/instagram-reels-trending-audio-and-gifts-updates/) · [YouTube Shorts view counts](https://support.google.com/youtube/answer/10059070) · [YouTube Analytics](https://support.google.com/youtube/answer/12220281) · [TikTok recommendations](https://support.tiktok.com/en/using-tiktok/exploring-videos/how-tiktok-recommends-content)
 
 ## Behavior and permissions
 
