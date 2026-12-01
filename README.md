@@ -2,7 +2,7 @@
 
 ![Play Once. Stop videos from looping.](assets/github-social.png)
 
-Play Once stops HTML5 videos from automatically repeating on X and other websites. The first play follows your usual autoplay settings. You can still replay a video yourself.
+Play Once stops HTML5 videos from automatically repeating on X, Instagram, Facebook, Threads, TikTok, Reddit, Bluesky, and YouTube. The first play follows your usual autoplay settings. You can still replay a video yourself.
 
 ## Install in Chrome
 
@@ -20,7 +20,7 @@ For Edge or Brave, use `edge://extensions` or `brave://extensions` in step 2.
 
 ## Turn loop blocking on or off
 
-Open the **Extensions** puzzle-piece menu in your browser toolbar and click **Play Once**. Use **Block video loops** to turn it on or off across tabs. The setting is remembered. Pin Play Once from that menu for one-click access.
+Open the **Extensions** puzzle-piece menu in your browser toolbar and click **Play Once**. Use **Block video loops** to turn it on or off across supported sites. The setting is remembered. Pin Play Once from that menu for one-click access.
 
 <img src="assets/install/toolbar-switch.png" width="252" alt="Play Once toolbar popup with Block video loops switched on">
 
@@ -30,9 +30,9 @@ Unzip the new release and copy its contents into the folder you originally loade
 
 ## Behavior and permissions
 
-The extension needs access to HTTP and HTTPS sites to detect videos, including players in embedded frames. It stores only your on/off preference locally and makes no network requests.
+The extension runs only on the supported sites listed above, in the main page. Videos on other websites keep their usual behavior, including background videos and embedded social players. Play Once stores only your on/off preference locally and makes no network requests.
 
-It disables the HTML video loop flag and stops scripted replay of the same video after playback ends. That includes intentionally looping HTML5 backgrounds. A new video can still start. GIFs, canvas-based players, and players inside closed shadow roots are outside its scope. A player that rewinds before the browser reports the end of playback may still loop.
+On supported sites, it disables the HTML video loop flag and stops scripted replay of the same video after playback ends. A new video can still start. GIFs, canvas-based players, and players inside closed shadow roots are outside its scope. A player that rewinds before the browser reports the end of playback may still loop.
 
 There are no dependencies or build steps. When working from a clone, load the repository’s `extension` folder. After changing files, reload Play Once on the extensions page and refresh the test tab.
 
